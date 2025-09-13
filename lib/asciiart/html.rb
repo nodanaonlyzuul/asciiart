@@ -16,6 +16,8 @@ module AsciiRenderer
       border = "+#{'-' * width}+<br/>"
       border = html_char(border)
 
+      @image_chars = @image_chars.reverse if options[:invert_chars]
+
       output = border.dup
 
       img.view(0, 0, width, height) do |view|

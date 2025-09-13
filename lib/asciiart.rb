@@ -9,9 +9,6 @@ require File.expand_path("../asciiart/html", __FILE__)
 require File.expand_path("../asciiart/text", __FILE__)
 
 class AsciiArt
-
-  attr_writer   :image_chars
-
   def initialize(path_to_file)
     # open-uri open will fallback to IO open
     URI.open(path_to_file) { |file| @data = file.read }
