@@ -4,7 +4,6 @@ require 'asciiart'
 require 'optparse'
 
 options       = {}
-invert_chars  = false
 
 opt_parser = OptionParser.new do |opts|
   opts.banner = 'Usage: asciiart [options] <path_or_url>'
@@ -22,7 +21,7 @@ opt_parser = OptionParser.new do |opts|
   end
 
   opts.on('-i', '--invert-chars', 'Invert the character map. Depending on your terminal and image this can make the image clearer (or a lot worse)') do
-    invert_chars = true
+    options[:invert_chars] = true
   end
 
   opts.on_tail('-v', '--version', 'Show AsciiArt version') do
@@ -50,8 +49,6 @@ if ARGV.length == 0
 end
 
 art = AsciiArt.new(ARGV[0])
-
-art.image_chars = art.image_chars.reverse if invert_chars
 
 puts art.to_ascii_art(options)
 

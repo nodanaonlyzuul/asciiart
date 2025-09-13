@@ -14,6 +14,8 @@ module AsciiRenderer
       @colored_img  = img.dup if options[:color]
       img           = img.quantize(image_chars.length, Magick::GRAYColorspace).normalize
 
+      @image_chars = @image_chars.reverse if options[:invert_chars]
+
       border = "+#{'-' * width}+\n"
       output = border.dup
 
